@@ -269,14 +269,15 @@ refresh_antigravity() {
         return 1
     fi
     # Google meters Antigravity in two independent pools — Gemini models vs
-    # third-party models (Claude) — each with its own 5h/weekly window,
-    # so one trigger per pool is needed to open both.
-    # Model line-up rotates (3.8-flash/gpt-oss → Gemini 4 family, 2026-12):
-    # check `agy models` and update these pins when Google rotates it again.
+    # third-party models (Claude) — each with its own 5h/weekly window.
+    # Gemini pool only: the third-party weekly quota burns fast on triggers
+    # and its 429 reset does not advance, so it is disabled by default.
+    # Re-enable by uncommenting (check `agy models` for current names —
+    # Google rotates the line-up; last update 2026-12, Gemini 4 family):
+    # run_with_retry "Antigravity/third-party-pool" "$AGY_TIMEOUT" \
+    #     agy -p "$PROMPT" --model claude-sonnet-5-5-low
     run_with_retry "Antigravity/Gemini-pool" "$AGY_TIMEOUT" \
         agy -p "$PROMPT" --model gemini-4-hydrogen-low
-    run_with_retry "Antigravity/third-party-pool" "$AGY_TIMEOUT" \
-        agy -p "$PROMPT" --model claude-sonnet-5-5-low
 }
 
 # "all": run only the AIs switched on (order: zcode → opencode → claude → codex → antigravity)
