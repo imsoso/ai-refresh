@@ -237,10 +237,10 @@ refresh_opencode() {
 }
 
 refresh_claude() {
-    echo -e "\n${CYAN}━━━ Claude Code (haiku) ━━━${NC}"
+    echo -e "\n${CYAN}━━━ Claude Code (claude-haiku-5-5) ━━━${NC}"
     if command -v claude &>/dev/null; then
         run_with_retry "Claude Code" "$CLAUDE_TIMEOUT" \
-            claude --model haiku --print --system-prompt "Reply only: ready" "Reply only with the word ready"
+            claude --model claude-haiku-5-5 --print --system-prompt "Reply only: ready" "Reply only with the word ready"
     else
         echo -e "${YELLOW}[$(ts)] Claude Code not found (install: npm i -g @anthropic-ai/claude-code)${NC}"
         return 1
