@@ -148,7 +148,7 @@ Seeing `ZCode ✓` / `OpenCode ✓` means the trigger succeeded—your plan's 5-
 | `zcode` | `zcode -p` (GLM Coding Plan, `GLM-5.3-Flash` low reasoning) | **on** |
 | `opencode` | `opencode run -m zhipuai-coding-plan/glm-4.5-air` | off |
 | `claude` | `claude --model haiku --print` (`npm i -g @anthropic-ai/claude-code`) | off |
-| `codex` | `codex exec -m gpt-5.4-mini` (`npm i -g @openai/codex`, with `codex-token-refresh.py`) | off |
+| `codex` | `codex exec -m gpt-6-luna` (`npm i -g @openai/codex`, with `codex-token-refresh.py`) | off |
 | `antigravity` | `agy -p --model gemini-4-hydrogen-low` (`brew install --cask antigravity-cli`) | off |
 
 - Switch state is stored in `~/.config/ai-refresh/enabled` (one name per line); when absent, only `zcode` is enabled.

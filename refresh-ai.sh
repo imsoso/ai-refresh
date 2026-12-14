@@ -254,7 +254,7 @@ refresh_codex() {
         python3 "$HOME/bin/codex-token-refresh.py" 2>&1 \
             || echo -e "${YELLOW}[$(ts)] Token refresh failed, continuing with existing token${NC}"
         run_with_retry "Codex" "$CODEX_TIMEOUT" \
-            codex exec -m gpt-5.4-mini -c 'skills.include_instructions=false' \
+            codex exec -m gpt-6-luna -c 'skills.include_instructions=false' \
             --skip-git-repo-check --ignore-user-config --ignore-rules "Reply only with: ready"
     else
         echo -e "${YELLOW}[$(ts)] Codex not found (install: npm i -g @openai/codex)${NC}"
